@@ -1,13 +1,18 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const TournamentCarousel = () => {
     const [tournaments, setTournaments] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [userInfo, setUserInfo] = useState(null);
 
     useEffect(() => {
+        const user = JSON.parse(localStorage.getItem('userInfo'));
+        if (user) setUserInfo(user);
+
         const fetchTournaments = async () => {
             try {
                 const response = await fetch('/api/tournaments');
@@ -33,6 +38,28 @@ const TournamentCarousel = () => {
         if (!imagePath) return "https://images.unsplash.com/photo-1593305841991-05c29736cef7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
         if (imagePath.startsWith('http')) return imagePath;
         return imagePath; // Should already be something like /api/upload/...
+    };
+
+    const getStatusBadge = (tourney) => {
+        if (userInfo && tourney.registeredPlayers?.some(p => p._id === userInfo._id || p === userInfo._id)) {
+            return (
+                <span className="absolute top-4 right-4 z-20 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full border border-green-500 shadow-lg shadow-green-900/40">
+                    REGISTERED
+                </span>
+            );
+        }
+        if (userInfo && tourney.pendingPlayers?.some(p => p._id === userInfo._id || p === userInfo._id)) {
+            return (
+                <span className="absolute top-4 right-4 z-20 bg-yellow-600 text-white text-xs font-bold px-3 py-1 rounded-full border border-yellow-500 shadow-lg shadow-yellow-900/40 animate-pulse">
+                    APPROVAL PENDING
+                </span>
+            );
+        }
+        return (
+            <span className="absolute top-4 right-4 z-20 bg-neon-red text-white text-xs font-bold px-3 py-1 rounded-full">
+                {tourney.status === 'upcoming' ? 'REGISTRATION OPEN' : tourney.status.toUpperCase()}
+            </span>
+        );
     };
 
     return (
@@ -61,14 +88,13 @@ const TournamentCarousel = () => {
                             <div key={tourney._id} className="group glass-panel rounded-xl overflow-hidden hover:border-neon-red/50 transition-all duration-300 relative">
                                 <div className="h-48 overflow-hidden relative">
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
-                                    <img
+                                    <Image
                                         src={getImageUrl(tourney.image)}
                                         alt={tourney.title}
-                                        className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                        fill
+                                        className="object-cover transform group-hover:scale-110 transition-transform duration-500"
                                     />
-                                    <span className="absolute top-4 right-4 z-20 bg-neon-red text-white text-xs font-bold px-3 py-1 rounded-full">
-                                        {tourney.status === 'upcoming' ? 'REGISTRATION OPEN' : tourney.status.toUpperCase()}
-                                    </span>
+                                    {getStatusBadge(tourney)}
                                 </div>
 
                                 <div className="p-6">
@@ -82,12 +108,22 @@ const TournamentCarousel = () => {
                                             <p className="text-xs text-gray-500">PRIZE POOL</p>
                                             <p className="text-lg font-bold text-neon-red">{tourney.prizePool || tourney.prize}</p>
                                         </div>
-                                        <Link
-                                            href={`/register/${tourney._id}`}
-                                            className="px-4 py-2 bg-white/10 hover:bg-neon-red text-white text-sm font-bold rounded transition-colors"
-                                        >
-                                            JOIN NOW
-                                        </Link>
+                                        {userInfo && tourney.registeredPlayers?.some(p => p._id === userInfo._id || p === userInfo._id) ? (
+                                            <button disabled className="px-4 py-2 bg-green-600/20 text-green-500 border border-green-600/40 font-bold rounded text-xs transition-colors">
+                                                REGISTERED
+                                            </button>
+                                        ) : userInfo && tourney.pendingPlayers?.some(p => p._id === userInfo._id || p === userInfo._id) ? (
+                                            <button disabled className="px-4 py-2 bg-yellow-600/20 text-yellow-500 border border-yellow-600/40 font-bold rounded text-xs transition-colors animate-pulse">
+                                                PENDING
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                href={`/register/${tourney._id}`}
+                                                className="px-4 py-2 bg-white/10 hover:bg-neon-red text-white text-sm font-bold rounded transition-colors"
+                                            >
+                                                JOIN NOW
+                                            </Link>
+                                        )}
                                     </div>
                                 </div>
                             </div>
