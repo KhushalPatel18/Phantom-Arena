@@ -1,0 +1,61 @@
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+
+const userSchema = mongoose.Schema({
+    username: {
+        type: String,
+        required: true,
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+    },
+    password: {
+        type: String,
+        required: true,
+    },
+    gameUid: {
+        type: String,
+        required: true,
+        unique: true,
+    },
+    isAdmin: {
+        type: Boolean,
+        required: true,
+        default: false,
+    },
+    teamName: {
+        type: String,
+        default: '',
+    },
+    players: [{
+        ign: String,
+        uid: String,
+    }],
+    resetPasswordOtp: String,
+    resetPasswordExpire: Date,
+    registeredTournaments: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Tournament'
+    }],
+}, {
+    timestamps: true,
+});
+
+userSchema.methods.matchPassword = async function (enteredPassword) {
+    return await bcrypt.compare(enteredPassword, this.password);
+};
+
+userSchema.pre('save', async function () {
+    if (!this.isModified('password')) {
+        return;
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password, salt);
+});
+
+const User = mongoose.models.User || mongoose.model('User', userSchema);
+
+export default User;

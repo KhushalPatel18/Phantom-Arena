@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-red: #ff003c;
+  --color-neon-red-glow: #ff003c;
+  --color-deep-charcoal: #0a0a0a;
+  --color-dark-surface: #121212;
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Utilities for Glassmorphism and Glow */
+@layer utilities {
+  .glass-panel {
+    @apply backdrop-blur-md bg-white/5 border border-white/10;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px var(--color-neon-red-glow);
+  }
+
+  .box-glow {
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+  }
+
+  .box-glow-hover:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 60, 0.5);
+  }
+
+  .skeleton {
+    @apply bg-white/5 overflow-hidden relative;
+  }
+
+  .skeleton::after {
+    @apply content-[''] absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Global Reset & Base Styles */
+@layer base {
+  body {
+    @apply bg-deep-charcoal text-white font-inter antialiased overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-orbitron tracking-wide;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-deep-charcoal;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neon-red/50 rounded-full hover:bg-neon-red transition-colors;
+  }
+}
