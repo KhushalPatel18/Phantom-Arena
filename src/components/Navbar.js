@@ -39,11 +39,11 @@ const Navbar = () => {
                 <div className="flex items-center justify-between h-20">
                     {/* Logo */}
                     <div className="flex-shrink-0">
-                        <Link href="/" className="flex items-center gap-2 group">
-                            <span className="text-3xl font-orbitron font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-neon-red to-white group-hover:text-glow transition-all duration-300">
+                        <Link href="/" className="flex items-center gap-1.5 group">
+                            <span className="text-2xl md:text-3xl font-orbitron font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-neon-red to-white group-hover:text-glow transition-all duration-300">
                                 PHANTOM
                             </span>
-                            <span className="text-2xl font-orbitron font-bold text-gray-500 group-hover:text-white transition-colors duration-300">ARENA</span>
+                            <span className="text-xl md:text-2xl font-orbitron font-bold text-gray-500 group-hover:text-white transition-colors duration-300">ARENA</span>
                         </Link>
                     </div>
 

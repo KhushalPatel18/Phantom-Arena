@@ -42,13 +42,13 @@ const Leaderboard = () => {
                             <span className="text-neon-red mr-4 text-3xl">🏆</span> TOP TEAMS
                         </h2>
                         <div className="overflow-x-auto custom-scrollbar">
-                            <table className="w-full text-left">
+                            <table className="w-full text-left min-w-[600px]">
                                 <thead>
                                     <tr className="border-b border-white/10 text-gray-500 text-[10px] uppercase font-black tracking-[0.2em]">
-                                        <th className="pb-6 pl-4">Rank</th>
+                                        <th className="pb-6 pl-4 w-20">Rank</th>
                                         <th className="pb-6">Team Name</th>
-                                        <th className="pb-6 text-center">Kills</th>
-                                        <th className="pb-6 text-right pr-4">Total Points</th>
+                                        <th className="pb-6 text-center w-24">Kills</th>
+                                        <th className="pb-6 text-right pr-4 w-32">Total Points</th>
                                     </tr>
                                 </thead>
                                 <tbody className="text-gray-300">

@@ -2,10 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import TournamentCard from './TournamentCard';
+import TournamentDetailModal from './TournamentDetailModal';
 
 const TournamentList = ({ initialTournaments }) => {
     const [userInfo, setUserInfo] = useState(null);
     const [selectedResult, setSelectedResult] = useState(null);
+    const [selectedTournament, setSelectedTournament] = useState(null);
 
     useEffect(() => {
         const user = JSON.parse(localStorage.getItem('userInfo'));
@@ -19,7 +21,7 @@ const TournamentList = ({ initialTournaments }) => {
     };
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {initialTournaments.length > 0 ? (
                 initialTournaments.map((tourney) => (
                     <TournamentCard
@@ -28,6 +30,7 @@ const TournamentList = ({ initialTournaments }) => {
                         getImageUrl={getImageUrl}
                         userInfo={userInfo}
                         onShowResult={setSelectedResult}
+                        onSelect={setSelectedTournament}
                     />
                 ))
             ) : (
@@ -38,8 +41,8 @@ const TournamentList = ({ initialTournaments }) => {
 
             {/* Result Modal */}
             {selectedResult && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/95 backdrop-blur-lg transition-all animate-in fade-in" onClick={() => setSelectedResult(null)}>
-                    <div className="relative max-w-5xl w-full max-h-[90vh] overflow-hidden rounded-2xl border border-white/10 shadow-2xl" onClick={e => e.stopPropagation()}>
+                <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/95 backdrop-blur-lg transition-all animate-in fade-in" onClick={() => setSelectedResult(null)}>
+                    <div className="relative max-w-5xl w-full max-h-[85vh] overflow-hidden rounded-2xl border border-white/10 shadow-2xl mt-16 md:mt-0" onClick={e => e.stopPropagation()}>
                         <button
                             className="absolute top-4 right-4 text-white bg-black/50 hover:bg-neon-red rounded-full p-2 transition-all z-20 group"
                             onClick={() => setSelectedResult(null)}
@@ -53,6 +56,17 @@ const TournamentList = ({ initialTournaments }) => {
                         </div>
                     </div>
                 </div>
+            )}
+
+            {/* Tournament Detail Modal */}
+            {selectedTournament && (
+                <TournamentDetailModal
+                    tourney={selectedTournament}
+                    onClose={() => setSelectedTournament(null)}
+                    getImageUrl={getImageUrl}
+                    userInfo={userInfo}
+                    onShowResult={setSelectedResult}
+                />
             )}
         </div>
     );

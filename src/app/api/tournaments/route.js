@@ -61,11 +61,8 @@ const mockTournaments = [
 
 export async function GET() {
     try {
-        console.log("Connecting onto database...");
         await dbConnect();
-        console.log("Database connected.");
         const count = await Tournament.countDocuments({});
-        console.log("Tournament count:", count);
 
         if (count === 0) {
             await Tournament.insertMany(mockTournaments);

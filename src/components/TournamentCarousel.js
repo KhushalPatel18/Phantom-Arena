@@ -3,11 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import TournamentDetailModal from './TournamentDetailModal';
 
 const TournamentCarousel = () => {
     const [tournaments, setTournaments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [userInfo, setUserInfo] = useState(null);
+    const [selectedTournament, setSelectedTournament] = useState(null);
+    const [selectedResult, setSelectedResult] = useState(null);
 
     useEffect(() => {
         const user = JSON.parse(localStorage.getItem('userInfo'));
@@ -66,11 +69,11 @@ const TournamentCarousel = () => {
         <section className="py-20 relative">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-end mb-12">
-                    <div>
-                        <h2 className="text-3xl md:text-4xl font-black text-white mb-2">
+                    <div className="flex-1 mr-4">
+                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">
                             ACTIVE <span className="text-neon-red">TOURNAMENTS</span>
                         </h2>
-                        <div className="h-1 w-20 bg-neon-red"></div>
+                        <div className="h-1 w-16 md:w-20 bg-neon-red"></div>
                     </div>
                     <Link href="/tournaments" className="hidden md:flex items-center text-neon-red hover:text-white transition-colors font-bold">
                         VIEW ALL <span className="ml-2">→</span>
@@ -85,7 +88,11 @@ const TournamentCarousel = () => {
                         </div>
                     ) : tournaments.length > 0 ? (
                         tournaments.map((tourney) => (
-                            <div key={tourney._id} className="group glass-panel rounded-xl overflow-hidden hover:border-neon-red/50 transition-all duration-300 relative">
+                            <div
+                                key={tourney._id}
+                                onClick={() => setSelectedTournament(tourney)}
+                                className="group glass-panel rounded-xl overflow-hidden hover:border-neon-red/50 transition-all duration-300 relative cursor-pointer"
+                            >
                                 <div className="h-48 overflow-hidden relative">
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
                                     <Image
@@ -119,6 +126,7 @@ const TournamentCarousel = () => {
                                         ) : (
                                             <Link
                                                 href={`/register/${tourney._id}`}
+                                                onClick={(e) => e.stopPropagation()}
                                                 className="px-4 py-2 bg-white/10 hover:bg-neon-red text-white text-sm font-bold rounded transition-colors"
                                             >
                                                 JOIN NOW
@@ -141,6 +149,35 @@ const TournamentCarousel = () => {
                     </Link>
                 </div>
             </div>
+
+            {/* Tournament Detail Modal */}
+            {selectedTournament && (
+                <TournamentDetailModal
+                    tourney={selectedTournament}
+                    onClose={() => setSelectedTournament(null)}
+                    getImageUrl={getImageUrl}
+                    userInfo={userInfo}
+                    onShowResult={setSelectedResult}
+                />
+            )}
+            {/* Result Modal */}
+            {selectedResult && (
+                <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/95 backdrop-blur-lg transition-all animate-in fade-in" onClick={() => setSelectedResult(null)}>
+                    <div className="relative max-w-5xl w-full max-h-[85vh] overflow-hidden rounded-2xl border border-white/10 shadow-2xl mt-16 md:mt-0" onClick={e => e.stopPropagation()}>
+                        <button
+                            className="absolute top-4 right-4 text-white bg-black/50 hover:bg-neon-red rounded-full p-2 transition-all z-20 group"
+                            onClick={() => setSelectedResult(null)}
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 group-hover:scale-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                        <div className="bg-black/40 overflow-auto max-h-[90vh]">
+                            <img src={selectedResult} alt="Tournament Result" className="w-full h-auto object-contain mx-auto" />
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };

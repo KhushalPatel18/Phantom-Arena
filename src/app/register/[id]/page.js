@@ -158,7 +158,7 @@ const Registration = () => {
                                 : 'bg-neon-red text-white border border-neon-red hover:bg-red-700 hover:shadow-[0_0_30px_rgba(255,0,60,0.4)]'
                                 }`}
                         >
-                            <span className="relative z-10">{loading ? 'PROVISIONING...' : (tournament.pendingPlayers && tournament.pendingPlayers.some(p => p === userInfo?._id || p._id === userInfo?._id) ? 'ENLISTMENT PENDING' : (tournament.isRegistrationOpen ? 'CONFIRM ENLISTMENT' : 'ENLISTMENT LOCKED'))}</span>
+                            <span className="relative z-10">{loading ? 'PROVISIONING...' : (tournament.pendingPlayers && tournament.pendingPlayers.some(p => p === userInfo?._id || p._id === userInfo?._id) ? 'ENLISTMENT PENDING' : (tournament.isRegistrationOpen ? 'CONFIRM ENLISTMENT' : 'REGISTRATION CLOSED'))}</span>
                             <div className="absolute top-0 left-0 w-full h-full bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
                         </button>
                         <p className="text-[9px] text-center text-gray-600 font-bold uppercase mt-6 tracking-widest">
